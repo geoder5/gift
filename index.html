@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A gift for Dad</title>
+<meta name="claude:search" content="A Christmas gift to unwrap on screen. A parcel in brown butcher paper sits in falling snow; tap to pull the twine, tap again to open the paper and see the gift card inside. Red background, kraft paper, bells, confetti and a shower of falling steaks. Also: digital gift reveal, unwrapping page, Christmas e-card.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#a5121f;--deep:#7d0a16;--kraft:#cf9f66;--white:#fffaf2;--ink:#2b1210}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--white);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font:400 clamp(32px,8vw,52px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;text-wrap:balance}
+p{margin:0}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:36px 16px 32px;text-align:center;overflow:hidden}
+main::after{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:27%;background:var(--deep);border-radius:50% 50% 0 0/38% 38% 0 0}
+main>*{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main id="scene" data-step="0">
+<h1 id="title">Merry Christmas, Dad</h1>
+
+<style>
+#gift{appearance:none;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;display:block;position:relative;width:min(66vw,390px);aspect-ratio:1.4;perspective:1100px;margin:34px 0;-webkit-tap-highlight-color:transparent;animation:wiggle 3.6s 1s infinite}
+#gift:focus-visible{outline:3px solid #fff;outline-offset:18px;border-radius:8px}
+@keyframes wiggle{0%,84%,100%{transform:none}87%{transform:rotate(-2deg)}91%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}
+#gift>*{position:absolute}
+.shade{left:3%;right:-5%;top:9%;bottom:-9%;background:#4d040c;opacity:.45;border-radius:6px}
+.base{inset:0;background:conic-gradient(#d9434d 25%,#fffaf2 0 50%,#d9434d 0 75%,#fffaf2 0) 0 0/28px 28px;border-radius:3px}
+.flap{transition:transform .8s cubic-bezier(.5,0,.3,1),background-color 0s .35s}
+.l,.r{top:0;bottom:0;width:53%}
+.l{left:0;transform-origin:left;clip-path:polygon(0 0,100% 50%,0 100%);background-color:#c08f57}
+.r{right:0;transform-origin:right;clip-path:polygon(100% 0,0 50%,100% 100%);background-color:#b98750}
+.b{left:0;right:0;bottom:0;height:60%;transform-origin:bottom;clip-path:polygon(0 100%,46% 4%,50% 0,54% 4%,100% 100%);background-color:#d6a86f}
+.t{left:0;right:0;top:0;height:64%;transform-origin:top;clip-path:polygon(0 0,46% 96%,50% 100%,54% 96%,100% 0);background-color:#dfb47d}
+.tw{background:repeating-linear-gradient(135deg,#c8202d 0 6px,#fffaf2 6px 12px);box-shadow:0 2px 2px #5a2d1080;transition:transform .55s ease-in,opacity .3s .3s}
+.h{left:0;right:0;top:calc(50% - 5px);height:10px}
+.v{top:0;bottom:0;left:calc(50% - 5px);width:10px}
+.bow{width:52%;left:24%;top:19%;overflow:visible;transition:transform .7s cubic-bezier(.5,-.3,.8,.6),opacity .3s .4s}
+.tag{right:-7%;bottom:-12%;width:44%;padding:9px 8px 9px 24px;background:var(--white);color:var(--ink);font:700 clamp(19px,5.4vw,29px)/1.05 Caveat,cursive;text-align:left;clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);transform:rotate(-7deg);transition:transform .7s ease-in,opacity .4s .3s}
+.tag::before{content:"";position:absolute;left:12px;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--red)}
+[data-step="1"] .h,[data-step="2"] .h{transform:translateX(140%) scaleX(.3);opacity:0}
+[data-step="1"] .v,[data-step="2"] .v{transform:translateY(-140%) scaleY(.3);opacity:0}
+[data-step="1"] .bow,[data-step="2"] .bow{transform:translateY(130%) rotate(35deg) scale(.6);opacity:0}
+[data-step="1"] .tag,[data-step="2"] .tag{transform:translateY(120%) rotate(24deg);opacity:0}
+[data-step="2"] #gift{animation:none;cursor:default}
+[data-step="2"] .flap{background-color:#ecca9c}
+[data-step="2"] .t{transform:rotateX(180deg)}
+[data-step="2"] .b{transform:rotateX(-180deg);transition-delay:.15s,.5s}
+[data-step="2"] .l{transform:rotateY(-180deg);transition-delay:.3s,.65s}
+[data-step="2"] .r{transform:rotateY(180deg);transition-delay:.4s,.75s}
+#card{display:block;left:50%;top:50%;width:min(86vw,460px);aspect-ratio:1.586;transform:translate(-50%,-50%) scale(.45);opacity:0;visibility:hidden}
+#card svg{display:block;width:100%;height:100%;border-radius:16px;box-shadow:0 14px 0 -4px #4d040c66,0 22px 40px #3a020880}
+[data-step="2"] #card{visibility:visible;opacity:1;transform:translate(-50%,-50%) rotate(-2deg);animation:rise 1.3s 1s cubic-bezier(.2,.9,.3,1.1) backwards}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}15%{opacity:1}55%{transform:translate(-50%,-85%) scale(.85) rotateY(200deg)}100%{transform:translate(-50%,-50%) rotateY(360deg) rotate(-2deg)}}
+</style>
+<button id="gift" type="button" aria-label="Pull the twine">
+  <span class="shade"></span><span class="base"></span>
+  <span class="flap l"></span><span class="flap r"></span><span class="flap b"></span><span class="flap t"></span>
+  <span class="tw h"></span><span class="tw v"></span>
+  <svg class="bow" viewBox="0 0 200 170" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#5a2d10" stroke-opacity=".35" stroke-width="13" transform="translate(3 6)"><path d="M100 85C60 20 5 30 15 68s60 30 85 17c40-65 95-55 85-17s-60 30-85 17"/><path d="M100 85C85 115 70 130 48 150M100 85c15 30 30 45 54 60"/></g>
+      <g stroke="#fffaf2" stroke-width="12"><path d="M100 85C60 20 5 30 15 68s60 30 85 17c40-65 95-55 85-17s-60 30-85 17"/><path d="M100 85C85 115 70 130 48 150M100 85c15 30 30 45 54 60"/></g>
+      <g stroke="#c8202d" stroke-width="12" stroke-linecap="butt" stroke-dasharray="7 8"><path d="M100 85C60 20 5 30 15 68s60 30 85 17c40-65 95-55 85-17s-60 30-85 17"/><path d="M100 85C85 115 70 130 48 150M100 85c15 30 30 45 54 60"/></g>
+    </g>
+    <rect x="86" y="72" width="28" height="26" rx="11" fill="#c8202d"/><path d="M92 77q8-4 15 0" stroke="#fffaf2" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>
+  <span class="tag">To: Dad<br>Open me!</span>
+  <span id="card" aria-hidden="true">
+    <svg viewBox="0 0 460 290">
+      <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2474f"/><stop offset="1" stop-color="#b51f2e"/></linearGradient><clipPath id="mc"><path id="mp" d="M284 92c34-32 104-34 132 6 24 35 9 82-23 108-29 24-54 47-80 34-22-11-14-37-28-63-15-29-24-63-1-85z"/></clipPath></defs>
+      <rect width="460" height="290" fill="#fffaf2"/>
+      <path d="M0 246h460v44H0z" fill="#a5121f"/>
+      <g transform="translate(4 -14)">
+        <path d="M284 92c34-32 104-34 132 6 24 35 9 82-23 108-29 24-54 47-80 34-22-11-14-37-28-63-15-29-24-63-1-85z" transform="translate(6 9)" fill="#d9c4a6" stroke="#d9c4a6" stroke-width="18" stroke-linejoin="round"/>
+        <use href="#mp" fill="#f7dfc0" stroke="#f7dfc0" stroke-width="18" stroke-linejoin="round"/>
+        <use href="#mp" fill="url(#m)"/>
+        <g clip-path="url(#mc)" fill="none" stroke-linecap="round">
+          <path d="M268 118c40 14 82 8 158-14M345 112c2 40-6 78-26 122" stroke="#f7dfc0" stroke-width="17"/>
+          <path d="M268 118c40 14 82 8 158-14M345 112c2 40-6 78-26 122" stroke="#fffaf2" stroke-width="8"/>
+          <path d="M364 140q14 12 30 6M362 168q16 8 24 22M300 150q10 8 22 4M306 182q8 2 14 10M310 88q16 8 32 2M372 80q10 6 20 4M350 204q12-2 18-10" stroke="#f6b9ae" stroke-width="4"/>
+        </g>
+      </g>
+      <text x="28" y="60" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="19" fill="#a5121f">Gift card</text>
+      <g font-family="Alfa Slab One,Georgia,serif" font-size="39" fill="#2b1210"><text x="26" y="112">Cline’s</text><text x="26" y="154">Custom</text><text x="26" y="196">Meats</text></g>
+      <text x="28" y="275" font-family="Nunito Sans,sans-serif" font-weight="700" font-size="18" fill="#fffaf2">San Marco, Jacksonville</text>
+      <text x="432" y="277" text-anchor="end" font-family="Caveat,cursive" font-weight="700" font-size="27" fill="#fffaf2">For Dad</text>
+    </svg>
+  </span>
+</button>
+
+<style>
+#foot{min-height:124px;display:grid;gap:14px;justify-items:center;align-content:center;max-width:32em}
+#go{min-height:50px;padding:10px 26px;border:0;border-radius:99px;background:var(--white);color:var(--deep);font:700 18px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+#go:focus-visible{outline:3px solid #fff;outline-offset:4px}
+[data-step="2"] #go{background:none;color:var(--white);text-decoration:underline;font-size:16px;min-height:44px}
+</style>
+<div id="foot"><p id="msg" aria-live="polite">There’s something in here for you.</p><button id="go" type="button">Pull the twine</button></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),scene=$('scene'),cv=$('snow'),x=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const text=[
+ ['Merry Christmas, Dad','There’s something in here for you.','Pull the twine'],
+ ['Merry Christmas, Dad','Now the paper. No need to save it.','Unwrap it'],
+ ['Steak’s on me, Dad','You’ve got a gift card to Cline’s Custom Meats. Go pick out something good for the grill.','Wrap it back up']];
+let step=0,W=0,H=0,bits=[],rain=[],ac,timer=0,openedAt=0;
+const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3,s:.0005+Math.random()*.0011,p:Math.random()*6}));
+const steak=document.createElement('canvas');steak.width=steak.height=200;
+{const c=steak.getContext('2d'),p=new Path2D('M284 92c34-32 104-34 132 6 24 35 9 82-23 108-29 24-54 47-80 34-22-11-14-37-28-63-15-29-24-63-1-85z');
+ c.translate(-249,-55);c.lineJoin=c.lineCap='round';
+ const line=(d,w,k)=>{c.lineWidth=w;c.strokeStyle=k;c.stroke(new Path2D(d))};
+ c.fillStyle=c.strokeStyle='#f7dfc0';c.lineWidth=18;c.fill(p);c.stroke(p);c.fillStyle='#d63a45';c.fill(p);c.save();c.clip(p);
+ const bone='M268 118c40 14 82 8 158-14M345 112c2 40-6 78-26 122';line(bone,17,'#f7dfc0');line(bone,8,'#fffaf2');
+ line('M364 140q14 12 30 6M362 168q16 8 24 22M300 150q10 8 22 4M306 182q8 2 14 10M310 88q16 8 32 2',4,'#f6b9ae');c.restore()}
+function pour(){if(calm)return;const n=W<600?38:64;
+ rain=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:-60-i/n*H*2.6-Math.random()*80,v:H*(.007+Math.random()*.004),a:Math.random()*6,w:(Math.random()-.5)*.09,s:44+Math.random()*46}))}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);if(calm)draw(0)}
+function draw(t){
+ x.clearRect(0,0,W,H);x.fillStyle='#fffaf2';
+ for(const f of flakes){if(!calm){f.y+=f.s;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
+  x.globalAlpha=.35+f.r*.13;x.beginPath();x.arc(f.x*W+Math.sin(t/1400+f.p)*12,f.y*H,f.r,0,7);x.fill()}
+ x.globalAlpha=1;
+ for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.16;b.vx*=.985;b.a+=b.w;x.save();x.translate(b.x,b.y);x.rotate(b.a);x.scale(1,Math.cos(b.a*1.7));x.fillStyle=b.c;x.fillRect(-b.s/2,-b.s/3,b.s,b.s*.66);x.restore()}
+ bits=bits.filter(b=>b.y<H+30);
+ for(const b of rain){b.y+=b.v;b.a+=b.w;if(b.y<-60)continue;x.save();x.translate(b.x,b.y);x.rotate(b.a);x.drawImage(steak,-b.s/2,-b.s/2,b.s,b.s);x.restore()}
+ rain=rain.filter(b=>b.y<H+60);
+}
+function loop(t){draw(t);requestAnimationFrame(loop)}
+function burst(){if(calm)return;const r=$('gift').getBoundingClientRect(),c=['#fffaf2','#e8b46f','#ff6b6b','#2f9e5b','#ffd9a0'];
+ for(let i=0;i<130;i++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=5+Math.random()*10;bits.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:Math.random()*6,w:(Math.random()-.5)*.3,s:7+Math.random()*8,c:c[i%5]})}}
+function bells(notes){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+ notes.forEach(([f,at])=>[1,2.76].forEach((m,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k?.03:.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)}))}catch(e){}}
+function show(n){step=n;scene.dataset.step=n;$('title').textContent=text[n][0];$('msg').textContent=text[n][1];$('go').textContent=text[n][2];
+ $('gift').setAttribute('aria-label',n===2?'Gift card to Cline’s Custom Meats':text[n][2])}
+function next(){
+ if(step===0){show(1);bells([[784,0],[1047,.12]])}
+ else if(step===1){show(2);openedAt=Date.now();bells([[523,.1],[659,.3],[784,.5],[1047,.75],[1319,1],[1568,1.25]]);timer=setTimeout(()=>{burst();pour()},calm?0:1300)}
+ else if(Date.now()-openedAt>2300){clearTimeout(timer);bits=[];rain=[];show(0)}
+}
+$('go').addEventListener('click',next);
+$('gift').addEventListener('click',()=>{if(step<2)next()});
+addEventListener('resize',size);size();if(!calm)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
